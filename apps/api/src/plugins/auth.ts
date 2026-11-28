@@ -1,4 +1,5 @@
 import fp from "fastify-plugin";
+import { isAdminRoute } from "./admin-guard.js";
 import type { FastifyInstance, FastifyRequest, FastifyReply } from "fastify";
 import { config } from "../config.js";
 import { auth } from "../lib/auth.js";
@@ -40,22 +41,6 @@ function toHeaders(raw: FastifyRequest["headers"]): Headers {
  * management, account deletion) and must NOT be reachable with a programmatic
  * API key. Call at the top of the route handler.
  */
-/**
- * Whether the request was routed to an admin handler. Uses the route pattern
- * Fastify matched, not the raw URL: the router decodes the path before
- * matching, so a check on `request.url` can disagree with where the request
- * actually lands.
- */
-export function isAdminRoute(request: FastifyRequest): boolean {
-  const route = request.routeOptions?.url ?? "";
-  return route === "/api/admin" || route.startsWith("/api/admin/");
-}
-
-/** onRequest guard for admin routes, registered inside the admin plugin. */
-export async function requireAdmin(request: FastifyRequest, reply: FastifyReply) {
-  if (!request.isAdmin) return reply.forbidden("Admin access required");
-}
-
 export function requireSession(request: FastifyRequest, reply: FastifyReply): boolean {
   if (request.authMethod !== "session") {
     reply.forbidden("This action requires a logged-in session");

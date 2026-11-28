@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import Fastify, { type FastifyInstance } from "fastify";
 import sensible from "@fastify/sensible";
-import { isAdminRoute, requireAdmin } from "../../src/plugins/auth.js";
+import { isAdminRoute, requireAdmin } from "../../src/plugins/admin-guard.js";
 
 // No database needed: a bare Fastify app with the same two pieces the real
 // app uses — a global hook that decides isAdmin, and the admin plugin's own

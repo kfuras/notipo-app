@@ -3,7 +3,7 @@ import { z } from "zod";
 import { randomBytes } from "crypto";
 import { CredentialService } from "../services/credential.service.js";
 import { logger } from "../lib/logger.js";
-import { requireAdmin } from "../plugins/auth.js";
+import { requireAdmin } from "../plugins/admin-guard.js";
 
 const log = logger.child({ route: "admin" });
 
