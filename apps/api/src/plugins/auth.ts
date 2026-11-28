@@ -1,4 +1,5 @@
 import fp from "fastify-plugin";
+import { isAdminRoute } from "./admin-guard.js";
 import type { FastifyInstance, FastifyRequest, FastifyReply } from "fastify";
 import { config } from "../config.js";
 import { auth } from "../lib/auth.js";
@@ -87,7 +88,7 @@ async function authHook(app: FastifyInstance) {
       request.authMethod = "session";
 
       // Admin-only routes — no tenant context needed.
-      if (request.url.startsWith("/api/admin")) {
+      if (isAdminRoute(request)) {
         if (!isAdmin) return reply.forbidden("Admin access required");
         request.user = { id: session.user.id, email, role: "ADMIN" };
         return;
@@ -132,7 +133,7 @@ async function authHook(app: FastifyInstance) {
     }
 
     // ── 2. API key (CLI / MCP / programmatic) — tenant-scoped, never admin ─────
-    if (request.url.startsWith("/api/admin")) {
+    if (isAdminRoute(request)) {
       return reply.unauthorized("Admin requires a logged-in session");
     }
 
