@@ -32,13 +32,16 @@ RUN npm ci --omit=dev
 # Copy built artifacts
 COPY --from=builder /app/packages/shared/dist ./packages/shared/dist
 COPY --from=builder /app/apps/api/dist ./apps/api/dist
-COPY --from=builder /app/node_modules/@prisma/client ./node_modules/@prisma/client
-COPY --from=builder /app/node_modules/.prisma ./node_modules/.prisma
 
 # Copy runtime assets
 COPY apps/api/public ./apps/api/public
 COPY apps/api/prisma ./apps/api/prisma
 COPY apps/api/prisma.config.ts ./apps/api/
+
+# Generate the Prisma client here instead of copying it from the builder.
+# npm may hoist @prisma/client to the root or nest it under apps/api
+# depending on the lockfile; generating in place works either way.
+RUN npm run generate --workspace=@notipo/api
 
 WORKDIR /app/apps/api
 EXPOSE 3000
