@@ -3,6 +3,7 @@ import { z } from "zod";
 import { randomBytes } from "crypto";
 import { CredentialService } from "../services/credential.service.js";
 import { logger } from "../lib/logger.js";
+import { requireAdmin } from "../plugins/auth.js";
 
 const log = logger.child({ route: "admin" });
 
@@ -15,6 +16,11 @@ const createTenantSchema = z.object({
 });
 
 export async function adminRoutes(app: FastifyInstance) {
+  // Second gate: every handler below is admin-only even if the global auth
+  // hook lets a request through. Registered on this encapsulated context, it
+  // runs after the global hook and applies to these routes only.
+  app.addHook("onRequest", requireAdmin);
+
   /** GET /api/admin/tenants — list all tenants */
   app.get("/api/admin/tenants", async () => {
     const tenants = await app.prisma.tenant.findMany({
