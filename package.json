@@ -33,7 +33,7 @@
   },
   "overrides": {
     "hono": "4.13.18",
-    "@hono/node-server": "1.19.19",
+    "@hono/node-server": "2.1.11",
     "postcss": "8.5.28",
     "effect": "3.22.1"
   }
