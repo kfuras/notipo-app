@@ -25,6 +25,7 @@
     "@modelcontextprotocol/sdk": "^1.32.2",
     "@notionhq/client": "^2.3.0",
     "@notipo/shared": "*",
+    "@opentelemetry/instrumentation": "^0.214.0",
     "@prisma/adapter-pg": "^7.10.1",
     "@prisma/client": "^7.10.1",
     "@sentry/node": "~10.75.3",

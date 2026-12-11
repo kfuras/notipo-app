@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "@notipo/shared": "*",
+    "@opentelemetry/instrumentation": "^0.214.0",
     "@posthog/react": "^1.11.2",
     "@sentry/nextjs": "~10.75.3",
     "@stripe/react-stripe-js": "^5.6.0",
